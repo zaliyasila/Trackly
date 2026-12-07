@@ -10,6 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@id/bottomNavigation"
+        android:clipToPadding="false"
         android:padding="20dp">
 
         <LinearLayout
@@ -17,6 +18,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <!-- Header -->
             <TextView
                 android:id="@+id/tvHeaderTitle"
                 android:layout_width="wrap_content"
@@ -27,40 +29,75 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Selamat datang kembali di Trackly!"
+                android:text="Welcome back to Trackly!"
                 android:textColor="@color/trackly_slate"
                 android:textSize="14sp" />
 
+            <!-- Kartu Summary dengan Elevation & Progress Bar -->
             <LinearLayout
+                android:id="@+id/cardSummary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:background="@drawable/bg_card_rounded"
                 android:backgroundTint="@color/trackly_soft_blue"
+                android:elevation="4dp"
                 android:orientation="vertical"
                 android:padding="18dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Ringkasan Hari Ini"
-                    android:textColor="@color/trackly_navy"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:text="Today's Summary"
+                        android:textColor="@color/trackly_navy"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:background="@drawable/bg_card_rounded"
+                        android:backgroundTint="@color/white"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:text="60%"
+                        android:textColor="@color/trackly_navy"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="3 dari 5 jadwal telah selesai dikerjakan"
+                    android:text="3 out of 5 scheduled tasks have been completed"
                     android:textColor="@color/white"
-                    android:textSize="14sp" />
+                    android:textSize="13sp" />
+
+                <ProgressBar
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="12dp"
+                    android:max="100"
+                    android:progress="60"
+                    android:progressBackgroundTint="#4DFFFFFF"
+                    android:progressTint="@color/trackly_navy" />
             </LinearLayout>
 
+            <!-- Judul Section Jadwal -->
             <TextView
+                android:id="@+id/tvSectionTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
@@ -69,58 +106,178 @@
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
+            <!-- Kartu Jadwal 1 (Completed) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/bg_card_rounded"
                 android:backgroundTint="@color/trackly_pink"
+                android:elevation="3dp"
                 android:orientation="vertical"
                 android:padding="16dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/bg_card_rounded"
+                        android:backgroundTint="#99FFFFFF"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:text="09:00 - 10:30"
+                        android:textColor="@color/trackly_navy"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:text="✓ Completed"
+                        android:textColor="@color/trackly_navy"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="09:00 - 10:30"
+                    android:layout_marginTop="8dp"
+                    android:text="Morning Class &amp; Group Discussion"
                     android:textColor="@color/trackly_navy"
-                    android:textSize="12sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Kelas Pagi &amp; Diskusi Kelompok"
-                    android:textColor="@color/trackly_navy"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:text="Room 304 • Software Engineering"
+                    android:textColor="@color/trackly_slate"
+                    android:textSize="12sp" />
             </LinearLayout>
 
+            <!-- Kartu Jadwal 2 (In Progress) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:background="@drawable/bg_card_rounded"
                 android:backgroundTint="@color/trackly_gray"
+                android:elevation="3dp"
                 android:orientation="vertical"
                 android:padding="16dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/bg_card_rounded"
+                        android:backgroundTint="#99FFFFFF"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:text="13:00 - 15:00"
+                        android:textColor="@color/trackly_navy"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:text="● In Progress"
+                        android:textColor="@color/trackly_navy"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="13:00 - 15:00"
+                    android:layout_marginTop="8dp"
+                    android:text="Working on the Trackly application project"
                     android:textColor="@color/trackly_navy"
-                    android:textSize="12sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Mengerjakan Proyek Aplikasi Trackly"
+                    android:text="Frontend UI/UX &amp; GitHub Integration"
+                    android:textColor="@color/trackly_slate"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Kartu Jadwal 3 (Upcoming) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card_rounded"
+                android:backgroundTint="@color/trackly_soft_blue"
+                android:elevation="3dp"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/bg_card_rounded"
+                        android:backgroundTint="#99FFFFFF"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:text="19:00 - 20:30"
+                        android:textColor="@color/trackly_navy"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:text="Upcoming"
+                        android:textColor="@color/white"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Team Sync &amp; Code Handover"
                     android:textColor="@color/trackly_navy"
                     android:textSize="15sp"
                     android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Online Meeting • Group 2"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
             </LinearLayout>
 
         </LinearLayout>
@@ -132,6 +289,7 @@
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:background="@color/white"
+        android:elevation="8dp"
         app:itemIconTint="@color/trackly_navy"
         app:itemTextColor="@color/trackly_navy"
         app:menu="@menu/bottom_nav_menu" />
